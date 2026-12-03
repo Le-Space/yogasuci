@@ -61,10 +61,10 @@ export function setRelayEnabled(enabled) {
  * The relays this app knows about, in the order they are tried.
  *
  * Baked in rather than discovered, because discovery needs a relay to begin
- * with. Four entries for one machine on purpose: the 2n6 name and the AutoTLS
- * name reach it by different routes, and each over v4 and v6 — a studio behind
- * an IPv6-only network and one behind IPv4-only both need a way in, and a
- * failure of one route should not be a failure of the relay.
+ * with. Several entries per machine on purpose: the 2n6 name and the AutoTLS
+ * name reach it by different routes, over v4 and v6 where it has them — a
+ * studio behind an IPv6-only network and one behind IPv4-only both need a way
+ * in, and a failure of one route should not be a failure of the relay.
  *
  * They age, and that is not a flaw to hide: a redeployed relay gets a new peer
  * id and a new 2n6 name, and a baked address then points at a proxy with no
@@ -73,14 +73,23 @@ export function setRelayEnabled(enabled) {
  * field: whoever runs their own relay, or knows the current one, should not
  * have to wait for a release.
  *
- * Verified reachable at the time of writing: `/health` reported
- * `12D3KooWL9UKRwGWE6GGxANhDZpJNyDphQcfBSApuXE1qTW5pkVh` on 0.10.7.
+ * Two machines, on two Aleph hosts, so that one of them going away is not the
+ * relay going away. Each has the 2n6 name over v4 and v6 and its AutoTLS name
+ * over v4; neither has a public v6 address of its own. They replaced
+ * `improve-empty-grass-tent` (0.10.7), which stopped answering.
+ *
+ * Verified reachable at the time of writing, 2026-12-03: `/health` reported
+ * `12D3KooWNPVLyBe1fttovxnPKQLbVSVxMEwykHTK1c7waxSF3s65` and
+ * `12D3KooWGZJm5ck84TCFhFex8RDjPgCVJxZrA4fzu3m12bVo89DR`, both orbitdb-relay
+ * 0.11.
  */
 const BAKED_IN = Object.freeze([
-	'/dns4/improve-empty-grass-tent.2n6.me/tcp/443/tls/ws/p2p/12D3KooWL9UKRwGWE6GGxANhDZpJNyDphQcfBSApuXE1qTW5pkVh',
-	'/dns6/improve-empty-grass-tent.2n6.me/tcp/443/tls/ws/p2p/12D3KooWL9UKRwGWE6GGxANhDZpJNyDphQcfBSApuXE1qTW5pkVh',
-	'/dns4/62-141-40-252.k51qzi5uqu5dk0apg1nrbtzlpkb8er9b2tc8t6a7c4jtnhe8t71ooa3053ppl0.libp2p.direct/tcp/45841/tls/ws/p2p/12D3KooWL9UKRwGWE6GGxANhDZpJNyDphQcfBSApuXE1qTW5pkVh',
-	'/dns6/2001-4ba0-ffe7-348-3-7209-2597-efa1.k51qzi5uqu5dk0apg1nrbtzlpkb8er9b2tc8t6a7c4jtnhe8t71ooa3053ppl0.libp2p.direct/tcp/9092/tls/ws/p2p/12D3KooWL9UKRwGWE6GGxANhDZpJNyDphQcfBSApuXE1qTW5pkVh'
+	'/dns4/sister-tuition-fat-mystery.2n6.me/tcp/443/tls/ws/p2p/12D3KooWNPVLyBe1fttovxnPKQLbVSVxMEwykHTK1c7waxSF3s65',
+	'/dns6/sister-tuition-fat-mystery.2n6.me/tcp/443/tls/ws/p2p/12D3KooWNPVLyBe1fttovxnPKQLbVSVxMEwykHTK1c7waxSF3s65',
+	'/dns4/45-11-229-162.k51qzi5uqu5dku6kud242haf2k0y18aq3kqdcvieppu6zsiqy8ga95jmur1pha.libp2p.direct/tcp/24287/tls/ws/p2p/12D3KooWNPVLyBe1fttovxnPKQLbVSVxMEwykHTK1c7waxSF3s65',
+	'/dns4/goat-enjoy-crop-accuse.2n6.me/tcp/443/tls/ws/p2p/12D3KooWGZJm5ck84TCFhFex8RDjPgCVJxZrA4fzu3m12bVo89DR',
+	'/dns6/goat-enjoy-crop-accuse.2n6.me/tcp/443/tls/ws/p2p/12D3KooWGZJm5ck84TCFhFex8RDjPgCVJxZrA4fzu3m12bVo89DR',
+	'/dns4/45-144-209-37.k51qzi5uqu5diog6k04bqtnwftnfwms5esdmpq85yigi528tm2oail1t27pieg.libp2p.direct/tcp/38190/tls/ws/p2p/12D3KooWGZJm5ck84TCFhFex8RDjPgCVJxZrA4fzu3m12bVo89DR'
 ]);
 
 const ADDRESS_KEY = 'yogasuci:relay-address';

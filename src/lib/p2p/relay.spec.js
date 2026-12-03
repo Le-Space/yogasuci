@@ -141,7 +141,7 @@ describe('whether an address can be used at all', () => {
 	it('takes a multiaddr that names a peer', () => {
 		expect(
 			isUsableRelayAddress(
-				'/dns4/improve-empty-grass-tent.2n6.me/tcp/443/tls/ws/p2p/12D3KooWL9UKRwGWE6GGxANhDZpJNyDphQcfBSApuXE1qTW5pkVh'
+				'/dns4/sister-tuition-fat-mystery.2n6.me/tcp/443/tls/ws/p2p/12D3KooWNPVLyBe1fttovxnPKQLbVSVxMEwykHTK1c7waxSF3s65'
 			)
 		).toBe(true);
 	});
