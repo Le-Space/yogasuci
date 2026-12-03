@@ -17,7 +17,7 @@ packages:
 
 overrides:
   '@libp2p/crypto@<5.1.22': 5.1.23
-  '@le-space/orbitdb-identity-provider-webauthn-did': 0.5.4
+  '@le-space/orbitdb-identity-provider-webauthn-did': 0.14.1
 
 onlyBuiltDependencies:
   - esbuild
